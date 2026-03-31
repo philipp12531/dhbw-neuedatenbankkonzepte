@@ -1,0 +1,482 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Chat API",
+    "version": "1.0.0",
+    "description": "API-Dokumentation für das Chat-Backend."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000/api",
+      "description": "Backend API"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Health",
+      "description": "Systemstatus"
+    },
+    {
+      "name": "Auth",
+      "description": "Authentifizierung"
+    },
+    {
+      "name": "Conversations",
+      "description": "Unterhaltungen"
+    },
+    {
+      "name": "Messages",
+      "description": "Nachrichten"
+    },
+    {
+      "name": "Search",
+      "description": "Suche"
+    },
+    {
+      "name": "Upload",
+      "description": "Dateiupload"
+    },
+    {
+      "name": "Users",
+      "description": "Benutzer"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Abfrage des Systemstatus",
+        "responses": {
+          "200": {
+            "description": "Dienst ist erreichbar"
+          }
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Registriert einen Benutzer",
+        "responses": {
+          "200": {
+            "description": "Registrierung erfolgreich"
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Meldet Benutzer an",
+        "responses": {
+          "200": {
+            "description": "Login erfolgreich"
+          }
+        }
+      }
+    },
+    "/api/auth/refresh": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Erneuert Access Token",
+        "responses": {
+          "200": {
+            "description": "Token erneuert"
+          }
+        }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Meldet Benutzer ab",
+        "responses": {
+          "200": {
+            "description": "Logout erfolgreich"
+          }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Gibt den aktuellen Benutzer zurück",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Benutzerprofil"
+          }
+        }
+      }
+    },
+    "/api/conversations": {
+      "get": {
+        "tags": [
+          "Conversations"
+        ],
+        "summary": "Listet Unterhaltungen des angemeldeten Benutzers",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Liste von Unterhaltungen"
+          }
+        }
+      }
+    },
+    "/api/conversations/direct": {
+      "post": {
+        "tags": [
+          "Conversations"
+        ],
+        "summary": "Erstellt oder öffnet eine Direktunterhaltung",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Unterhaltung"
+          }
+        }
+      }
+    },
+    "/api/conversations/group": {
+      "post": {
+        "tags": [
+          "Conversations"
+        ],
+        "summary": "Erstellt eine Gruppenunterhaltung",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Unterhaltung"
+          }
+        }
+      }
+    },
+    "/api/conversations/{id}": {
+      "patch": {
+        "tags": [
+          "Conversations"
+        ],
+        "summary": "Aktualisiert eine Gruppe",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Gruppe aktualisiert"
+          }
+        }
+      }
+    },
+    "/api/conversations/{id}/archive": {
+      "post": {
+        "tags": [
+          "Conversations"
+        ],
+        "summary": "Archiviert eine Unterhaltung",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Unterhaltung archiviert"
+          }
+        }
+      }
+    },
+    "/api/conversations/{id}/unarchive": {
+      "post": {
+        "tags": [
+          "Conversations"
+        ],
+        "summary": "Entarchiviert eine Unterhaltung",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Unterhaltung entarchiviert"
+          }
+        }
+      }
+    },
+    "/api/conversations/{id}/members": {
+      "post": {
+        "tags": [
+          "Conversations"
+        ],
+        "summary": "Fügt ein neues Mitglied einer Gruppe hinzu. Kann nur der Gruppenadmin ausführen.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Mitglied hinzugefuegt"
+          }
+        }
+      }
+    },
+    "/api/conversations/{id}/members/{userId}": {
+      "delete": {
+        "tags": [
+          "Conversations"
+        ],
+        "summary": "Entfernt Mitglied von einer Gruppe. Kann nur der Gruppenadmin ausführen.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Mitglied entfernt"
+          }
+        }
+      }
+    },
+    "/api/conversations/{id}/admins/{userId}": {
+      "post": {
+        "tags": [
+          "Conversations"
+        ],
+        "summary": "Macht einen Benutzer zum Gruppenadmin. Kann nur der Gruppenadmin ausführen.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Admin gesetzt"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Conversations"
+        ],
+        "summary": "Entfernt die Admin-Berechtigungen eines Benutzers. Kann nur der Gruppenadmin ausführen. Eigene Admin-Rechte können nicht entfernt werden.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Admin-Rechte entfernt"
+          }
+        }
+      }
+    },
+    "/api/messages/conversations/{id}/messages": {
+      "get": {
+        "tags": [
+          "Messages"
+        ],
+        "summary": "Lädt Nachrichten einer Unterhaltung",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Nachrichtenliste"
+          }
+        }
+      }
+    },
+    "/api/messages/{id}": {
+      "patch": {
+        "tags": [
+          "Messages"
+        ],
+        "summary": "Bearbeitet eine Nachricht",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Nachricht aktualisiert"
+          }
+        }
+      }
+    },
+    "/api/search/users": {
+      "get": {
+        "tags": [
+          "Search"
+        ],
+        "summary": "Sucht Benutzer",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Trefferliste"
+          }
+        }
+      }
+    },
+    "/api/search/messages": {
+      "get": {
+        "tags": [
+          "Search"
+        ],
+        "summary": "Sucht Nachrichten",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Trefferliste"
+          }
+        }
+      }
+    },
+    "/api/upload/image": {
+      "post": {
+        "tags": [
+          "Upload"
+        ],
+        "summary": "Lädt ein Bild hoch",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Upload erfolgreich"
+          }
+        }
+      }
+    },
+    "/api/users/{id}": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Lädt einen Benutzer per ID",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Benutzerdaten"
+          }
+        }
+      }
+    },
+    "/api/users/batch": {
+      "post": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Fragt mehrere Benutzer ab",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Benutzerliste"
+          }
+        }
+      }
+    }
+  }
+}
